@@ -1,87 +1,289 @@
 <div class="splash-shell" [class.splash-leaving]="leaving">
+  <!-- Ambient background -->
+  <div class="background-grid" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb--blue" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb--violet" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb--teal" aria-hidden="true"></div>
 
-  <!-- ── Background orbs ─────────────────────────────────────── -->
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-  <div class="orb orb-4"></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Arcus home">
+      <img src="/images/logo.svg" alt="" class="brand-mark" />
+      <span class="brand-name">ARCUS</span>
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-tagline">TRAIN SMARTER</span>
+    </a>
 
-  <!-- ── Grid overlay ────────────────────────────────────────── -->
-  <div class="grid-overlay" aria-hidden="true"></div>
+    <nav class="header-nav" aria-label="Main navigation">
+      <a href="#how-it-works">How it works</a>
+      <a href="#demo">Try the demo</a>
+      <button type="button" class="header-signin" (click)="signIn()">Sign in</button>
+    </nav>
+  </header>
 
-  <!-- ── Ambient pill rows (desktop) ────────────────────────── -->
-  <div class="pill-field" aria-hidden="true">
-    <div class="pill-row pill-row--top">
-      <span class="pill" *ngFor="let p of pillRows[0]">{{ p.icon }} {{ p.text }}</span>
-      <!-- duplicate for seamless scroll -->
-      <span class="pill" *ngFor="let p of pillRows[0]">{{ p.icon }} {{ p.text }}</span>
-    </div>
-    <div class="pill-row pill-row--bottom">
-      <span class="pill" *ngFor="let p of pillRows[1]">{{ p.icon }} {{ p.text }}</span>
-      <span class="pill" *ngFor="let p of pillRows[1]">{{ p.icon }} {{ p.text }}</span>
-    </div>
-  </div>
+  <main class="splash-page" id="top">
+    <!-- Hero: sell the ongoing training experience, not just plan generation -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-spark">✦</span> PERSONAL TRAINING, WITH A PLAN</div>
 
-  <!-- ── Page wrapper ─────────────────────────────────────────── -->
-  <div class="splash-page">
+        <h1 id="hero-title" class="hero-title">
+          Every workout should move <span>you forward.</span>
+        </h1>
 
-    <!-- ── Hero card ────────────────────────────────────────── -->
-    <div class="splash-card">
+        <p class="hero-description">
+          Build a programme around the way you train. Get smarter progression
+          recommendations and an AI exercise coach right when you need one.
+        </p>
 
-      <!-- Logo mark -->
-      <div class="logo-wrap">
-        <div class="logo-ring logo-ring--outer"></div>
-        <div class="logo-ring logo-ring--inner"></div>
-        <img src="/images/logo.svg" alt="Arcus" class="logo-img" />
-      </div>
+        <div class="hero-actions">
+          <a class="button button-secondary" href="#demo">
+            <span>Try Arcus first</span>
+            <span class="button-arrow" aria-hidden="true">↘</span>
+          </a>
+          <button type="button" class="button button-primary" (click)="createAccount()">
+            <span>Start training free</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
 
-      <!-- Trust badge -->
-      <div class="trust-badge">✦ Personalized · Science-backed · Free</div>
+        <p class="hero-reassurance">Explore the demo without an account. No workout data is saved.</p>
 
-      <!-- Headline -->
-      <h1 class="headline">
-        Get a Personalized<br />
-        <span class="headline-accent">Fitness Plan Built For You</span>
-      </h1>
-
-      <!-- Sub-copy -->
-      <p class="sub-copy">
-        Tell us about your goals, experience, and lifestyle. Arcus will build
-        a program designed specifically for you.
-      </p>
-
-      <!-- Dual CTAs -->
-      <div class="cta-group">
-        <button class="cta-primary" (click)="createAccount()">
-          <span>Get Started</span>
-          <span class="cta-arrow">→</span>
-        </button>
-        <button class="cta-secondary" (click)="signIn()">
-          Already have an account? <span class="cta-secondary-accent">Sign in</span>
-        </button>
-      </div>
-
-      <!-- Trust indicators grid -->
-      <div class="trust-grid">
-        <div class="trust-item" *ngFor="let t of trustItems">
-          <span class="trust-icon">{{ t.icon }}</span>
-          <span class="trust-label">{{ t.label }}</span>
+        <div class="hero-capabilities" aria-label="Arcus features">
+          <span><i class="capability-dot"></i> Programmes built around your split</span>
+          <span><i class="capability-dot"></i> Progress-aware recommendations</span>
+          <span><i class="capability-dot"></i> Help inside every exercise</span>
         </div>
       </div>
 
-    </div>
+      <!-- Product preview: illustrative sample data, not live user metrics -->
+      <div class="hero-preview" aria-label="Preview of an Arcus workout">
+        <div class="preview-glow" aria-hidden="true"></div>
+        <div class="preview-topline">
+          <span class="preview-live-dot"></span>
+          <span>ARCUS WORKOUT PREVIEW</span>
+          <span class="preview-sample-label">SAMPLE</span>
+        </div>
 
-    <!-- ── Benefit cards row ─────────────────────────────────── -->
-    <div class="benefits-row">
-      <div class="benefit-card" *ngFor="let b of benefits">
-        <div class="benefit-icon">{{ b.icon }}</div>
-        <div class="benefit-body">
-          <p class="benefit-title">{{ b.title }}</p>
-          <p class="benefit-desc">{{ b.desc }}</p>
+        <div class="workout-preview-card">
+          <div class="workout-preview-heading">
+            <div>
+              <p class="micro-label">YOUR NEXT SESSION</p>
+              <h2>Push day <span class="heading-muted">· Day 1</span></h2>
+            </div>
+            <span class="split-icon" aria-hidden="true">↗</span>
+          </div>
+
+          <div class="preview-tags">
+            <span>Chest</span><span>Shoulders</span><span>Triceps</span>
+          </div>
+
+          <div class="preview-exercise">
+            <div class="exercise-number">01</div>
+            <div class="exercise-main">
+              <div class="exercise-title-row">
+                <strong>Barbell bench press</strong>
+                <span class="exercise-kind">COMPOUND</span>
+              </div>
+              <p>Previous session <b>50 kg</b> <span>·</span> 8, 8, 7 reps</p>
+              <div class="set-track" aria-label="Three working sets">
+                <span class="set-track-done"></span>
+                <span class="set-track-done"></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="recommendation-card">
+            <div class="recommendation-icon" aria-hidden="true">↗</div>
+            <div>
+              <p class="micro-label">ARCUS RECOMMENDATION</p>
+              <strong>Keep 50 kg. Aim for one more rep.</strong>
+              <p>Build on your previous performance, one session at a time.</p>
+            </div>
+          </div>
+
+          <div class="coach-preview">
+            <div class="coach-avatar" aria-hidden="true">A</div>
+            <div class="coach-message">
+              <span>ARCUS AI COACH</span>
+              <p>Need a form cue or exercise clarification? Ask right here, without leaving your workout.</p>
+            </div>
+            <span class="coach-spark" aria-hidden="true">✦</span>
+          </div>
+        </div>
+        <p class="preview-disclaimer">Illustrative workout preview · Sample values</p>
+      </div>
+    </section>
+
+    <!-- Three product pillars -->
+    <section class="pillar-strip" aria-label="What Arcus helps you do">
+      <article class="pillar-item">
+        <span class="pillar-icon pillar-icon--blue" aria-hidden="true">▦</span>
+        <div><h3>Plan around your split</h3><p>PPL, Upper/Lower and more.</p></div>
+      </article>
+      <article class="pillar-item">
+        <span class="pillar-icon pillar-icon--violet" aria-hidden="true">↗</span>
+        <div><h3>Know what to do next</h3><p>Recommendations informed by your training.</p></div>
+      </article>
+      <article class="pillar-item">
+        <span class="pillar-icon pillar-icon--teal" aria-hidden="true">✦</span>
+        <div><h3>Get help as you train</h3><p>Exercise guidance with your AI coach.</p></div>
+      </article>
+    </section>
+
+    <!-- Explain the actual product in three steps -->
+    <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+      <div class="section-heading">
+        <p class="section-kicker">A BETTER WAY TO TRAIN</p>
+        <h2 id="how-title">Not just a plan. A system for progress.</h2>
+        <p>Arcus brings your programme, workout history and exercise support together in one place.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-topline"><span class="feature-index">01</span><span class="feature-symbol" aria-hidden="true">▤</span></div>
+          <h3>Start with your training style</h3>
+          <p>Choose a split such as Push/Pull/Legs or Upper/Lower. Arcus builds a programme around your selected format and goals.</p>
+          <span class="feature-footnote">PERSONALISED PROGRAMMES</span>
+        </article>
+        <article class="feature-card feature-card--featured">
+          <div class="feature-topline"><span class="feature-index">02</span><span class="feature-symbol" aria-hidden="true">↗</span></div>
+          <h3>Make each session count</h3>
+          <p>Log your sets and use performance-based weight and repetition recommendations to guide your next workout.</p>
+          <span class="feature-footnote">SMART PROGRESSION</span>
+        </article>
+        <article class="feature-card">
+          <div class="feature-topline"><span class="feature-index">03</span><span class="feature-symbol" aria-hidden="true">✧</span></div>
+          <h3>Get answers mid-workout</h3>
+          <p>Ask the AI coach about an exercise without having to leave the session or search somewhere else.</p>
+          <span class="feature-footnote">EXERCISE-LEVEL AI SUPPORT</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Try-before-signup demo: static, local sample data; no account/API required -->
+    <section class="demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="demo-intro">
+        <p class="section-kicker">NO SIGN-UP NEEDED</p>
+        <h2 id="demo-title">Take Arcus for a test set.</h2>
+        <p>Explore a sample programme and see how a workout recommendation and exercise coaching fit together. This preview runs right here in your browser.</p>
+        <div class="demo-assurance"><span aria-hidden="true">✓</span> No account <span>·</span> No backend calls <span>·</span> Nothing saved</div>
+      </div>
+
+      <div class="demo-console">
+        <div class="demo-console-header">
+          <div class="console-title-wrap">
+            <span class="console-status-dot"></span>
+            <div><strong>Explore a sample programme</strong><small>Choose a training format to preview</small></div>
+          </div>
+          <span class="demo-watermark">ARCUS / DEMO</span>
+        </div>
+
+        <div class="demo-switcher" role="radiogroup" aria-label="Choose a sample training split">
+          <input type="radio" name="demo-split" id="demo-split-ppl" checked />
+          <label for="demo-split-ppl">Push / Pull / Legs</label>
+          <input type="radio" name="demo-split" id="demo-split-upper" />
+          <label for="demo-split-upper">Upper / Lower</label>
+
+          <div class="demo-panels">
+            <div class="demo-panel demo-panel--ppl" role="region" aria-label="Sample Push Pull Legs workout">
+              <div class="demo-workout-heading">
+                <div><span class="micro-label">SAMPLE DAY 01</span><h3>Push day</h3><p>Chest · Shoulders · Triceps</p></div>
+                <span class="duration-chip">~60 min</span>
+              </div>
+              <div class="demo-exercise-list">
+                <article class="demo-exercise">
+                  <span class="demo-exercise-index">01</span>
+                  <div class="demo-exercise-copy"><strong>Barbell bench press</strong><span>3 sets · 8–10 reps</span></div>
+                  <span class="demo-exercise-muscle">CHEST</span>
+                </article>
+                <article class="demo-exercise">
+                  <span class="demo-exercise-index">02</span>
+                  <div class="demo-exercise-copy"><strong>Incline dumbbell press</strong><span>3 sets · 8–12 reps</span></div>
+                  <span class="demo-exercise-muscle">CHEST</span>
+                </article>
+                <article class="demo-exercise">
+                  <span class="demo-exercise-index">03</span>
+                  <div class="demo-exercise-copy"><strong>Dumbbell lateral raise</strong><span>3 sets · 12–15 reps</span></div>
+                  <span class="demo-exercise-muscle">SHOULDERS</span>
+                </article>
+                <article class="demo-exercise">
+                  <span class="demo-exercise-index">04</span>
+                  <div class="demo-exercise-copy"><strong>Triceps cable pushdown</strong><span>3 sets · 10–15 reps</span></div>
+                  <span class="demo-exercise-muscle">TRICEPS</span>
+                </article>
+              </div>
+              <div class="demo-insight">
+                <span class="insight-icon" aria-hidden="true">↗</span>
+                <div><span class="micro-label">EXAMPLE PROGRESSION</span><strong>50 kg · aim for 9 reps</strong><p>Last session: 50 kg for 8, 8 and 7 reps. Arcus can use your logged performance to guide the next target.</p></div>
+              </div>
+            </div>
+
+            <div class="demo-panel demo-panel--upper" role="region" aria-label="Sample Upper Lower workout">
+              <div class="demo-workout-heading">
+                <div><span class="micro-label">SAMPLE DAY 01</span><h3>Upper body</h3><p>Chest · Back · Shoulders · Arms</p></div>
+                <span class="duration-chip">~65 min</span>
+              </div>
+              <div class="demo-exercise-list">
+                <article class="demo-exercise">
+                  <span class="demo-exercise-index">01</span>
+                  <div class="demo-exercise-copy"><strong>Barbell bench press</strong><span>3 sets · 8–10 reps</span></div>
+                  <span class="demo-exercise-muscle">CHEST</span>
+                </article>
+                <article class="demo-exercise">
+                  <span class="demo-exercise-index">02</span>
+                  <div class="demo-exercise-copy"><strong>Lat pulldown</strong><span>3 sets · 8–12 reps</span></div>
+                  <span class="demo-exercise-muscle">BACK</span>
+                </article>
+                <article class="demo-exercise">
+                  <span class="demo-exercise-index">03</span>
+                  <div class="demo-exercise-copy"><strong>Seated shoulder press</strong><span>3 sets · 8–12 reps</span></div>
+                  <span class="demo-exercise-muscle">SHOULDERS</span>
+                </article>
+                <article class="demo-exercise">
+                  <span class="demo-exercise-index">04</span>
+                  <div class="demo-exercise-copy"><strong>Seated cable row</strong><span>3 sets · 10–12 reps</span></div>
+                  <span class="demo-exercise-muscle">BACK</span>
+                </article>
+              </div>
+              <div class="demo-insight">
+                <span class="insight-icon" aria-hidden="true">↗</span>
+                <div><span class="micro-label">EXAMPLE PROGRESSION</span><strong>Build on your logged performance</strong><p>Arcus uses your previous workout as context for a suitable next-session recommendation.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <details class="demo-coach-details">
+          <summary><span class="coach-summary-icon" aria-hidden="true">✦</span><span><strong>See the AI coach in action</strong><small>Open a sample exercise question and answer</small></span><span class="summary-chevron" aria-hidden="true">⌄</span></summary>
+          <div class="demo-chat">
+            <div class="chat-bubble chat-bubble--user"><span>YOU</span><p>What should I focus on during a dumbbell lateral raise?</p></div>
+            <div class="chat-bubble chat-bubble--coach"><span>ARCUS AI COACH · SAMPLE</span><p>Keep a slight bend in your elbows and raise the weights out to your sides with control. Stop around shoulder height, avoid swinging your torso, and lower slowly. Choose a load that lets you keep that control.</p></div>
+            <p class="chat-disclaimer">Sample conversation for demonstration. The live coach is available within an exercise in Arcus.</p>
+          </div>
+        </details>
+
+        <div class="demo-footer">
+          <p>Want Arcus to build around <em>your</em> training history?</p>
+          <button type="button" class="button button-primary" (click)="createAccount()">Create your free account <span class="button-arrow" aria-hidden="true">→</span></button>
         </div>
       </div>
-    </div>
+    </section>
 
-  </div>
+    <!-- Final CTA -->
+    <section class="closing-cta" aria-labelledby="closing-title">
+      <div class="closing-copy">
+        <p class="section-kicker">YOUR NEXT SESSION STARTS HERE</p>
+        <h2 id="closing-title">Make your training more intentional.</h2>
+        <p>Build your programme, log your work and let each session inform the next.</p>
+      </div>
+      <button type="button" class="button button-primary closing-button" (click)="createAccount()">Start training free <span class="button-arrow" aria-hidden="true">→</span></button>
+    </section>
 
+    <footer class="site-footer">
+      <a class="footer-brand" href="#top"><img src="/images/logo.svg" alt="" /> <strong>ARCUS</strong></a>
+      <span>Train smarter. Progress with purpose.</span>
+      <a href="#top" class="back-to-top">Back to top ↑</a>
+    </footer>
+  </main>
 </div>

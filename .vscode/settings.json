@@ -1,0 +1,7 @@
+{
+    "CodeGPT.apiKey": "Gemini CLI",
+    "github.copilot.advanced": {},
+    "github.copilot.enable": {
+        "*": false
+    }
+}
